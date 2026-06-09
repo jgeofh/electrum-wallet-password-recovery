@@ -15,3 +15,12 @@ class TestRecoveryStrategy(unittest.TestCase):
             f.write("password123\nsecret\ntest1234\n")
         
         strategy = RecoveryStrategy(wordlist_path)
+        
+        passwords = list(strategy.generate_passwords(limit=2))
+        self.assertEqual(len(passwords), 2)
+        self.assertIn("password123", passwords)
+        self.assertIn("secret", passwords)
+    
+    def test_brute_force_strategy(self):
+        """Test brute force strategy."""
+        strategy = RecoveryStrategy(None)
