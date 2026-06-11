@@ -15,3 +15,11 @@ This tool helps recover lost passwords for Electrum Bitcoin wallet files. It sup
 
 ```bash
 pip install electrum-passrecover
+```
+
+## Usage
+
+### Verify Wallet File
+
+```bash
+electrum-passrecover verify /path/to/wallet.json
