@@ -6,3 +6,12 @@ Electrum wallet password recovery tool.
 
 This tool helps recover lost passwords for Electrum Bitcoin wallet files. It supports:
 
+- Multiple wallet types: standard, segwit, p2sh-segwit, multisig
+- Dictionary attack using wordlists
+- Brute force password recovery
+- Wallet file verification and analysis
+
+## Installation
+
+```bash
+pip install electrum-passrecover
