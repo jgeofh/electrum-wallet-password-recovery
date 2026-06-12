@@ -15,3 +15,11 @@ def sha256d(data: bytes) -> bytes:
 
 
 def sha256(data: bytes) -> bytes:
+    """Single SHA256 hash."""
+    return hashlib.sha256(data).digest()
+
+
+def pbkdf2_hmac_sha512(password: bytes, salt: bytes, iterations: int = 2048) -> bytes:
+    """PBKDF2-HMAC-SHA512 key derivation."""
+    return hashlib.pbkdf2_hmac("sha512", password, salt, iterations, dklen=64)
+
