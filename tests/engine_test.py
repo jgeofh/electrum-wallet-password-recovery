@@ -24,3 +24,11 @@ class TestRecoveryStrategy(unittest.TestCase):
     def test_brute_force_strategy(self):
         """Test brute force strategy."""
         strategy = RecoveryStrategy(None)
+        strategy.enable_brute_force(
+            min_length=1,
+            max_length=2,
+            charset="digits"
+        )
+        
+        passwords = list(strategy.generate_passwords(limit=15))
+        self.assertIn("0", passwords)
