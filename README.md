@@ -23,3 +23,12 @@ pip install electrum-passrecover
 
 ```bash
 electrum-passrecover verify /path/to/wallet.json
+```
+
+### Show Wallet Information
+
+```bash
+electrum-passrecover info /path/to/wallet.json
+```
+
+### Recover Password (Dictionary Attack)
