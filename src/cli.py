@@ -9,3 +9,6 @@ from pathlib import Path
 from .core import run_recovery
 
 
+EXIT_FOUND = 0
+EXIT_NOT_FOUND = 1
+EXIT_ERROR = 2
