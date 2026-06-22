@@ -32,3 +32,11 @@ class TestRecoveryStrategy(unittest.TestCase):
         
         passwords = list(strategy.generate_passwords(limit=15))
         self.assertIn("0", passwords)
+        self.assertIn("1", passwords)
+        self.assertIn("00", passwords)
+        self.assertIn("12", passwords)
+        # 10 single digits + 100 double digits = 110 total, limit is 15
+        self.assertLessEqual(len(passwords), 15)
+    
+    def test_charset_combinations(self):
+        """Test different charset configurations."""
