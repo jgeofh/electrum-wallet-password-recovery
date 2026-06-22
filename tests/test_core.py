@@ -16,3 +16,6 @@ from src.core import (
     WalletEntry,
     attempt_recovery,
     derive_key_pbkdf2,
+    derive_key_scrypt,
+    load_wordlist,
+    parse_wallet_file,
