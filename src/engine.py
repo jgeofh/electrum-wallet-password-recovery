@@ -23,3 +23,12 @@ def pbkdf2_hmac_sha512(password: bytes, salt: bytes, iterations: int = 2048) -> 
     """PBKDF2-HMAC-SHA512 key derivation."""
     return hashlib.pbkdf2_hmac("sha512", password, salt, iterations, dklen=64)
 
+
+class RecoveryResult:
+    """Result of a password recovery attempt."""
+    
+    def __init__(self, success: bool, password: Optional[str] = None, error: Optional[str] = None):
+        self.success = success
+        self.password = password
+        self.error = error
+
