@@ -15,3 +15,11 @@ class WalletType(Enum):
     MULTISIG = "multisig"
     OTHER = "other"
 
+
+@dataclass
+class WalletVerificationResult:
+    """Result of wallet file verification."""
+    is_valid: bool
+    wallet_type: Optional[WalletType]
+    version: Optional[str]
+    keystore_type: Optional[str]
