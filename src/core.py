@@ -15,3 +15,7 @@ from typing import Iterator, Optional
 # Electrum wallet storage constants
 ELECTRUM_MAGIC = b'\x04\x00\xbf\xff'
 SEED_KDF_ITERATIONS = 100000
+SEED_SALT_LEN = 32
+SEED_KEY_LEN = 32
+
+
