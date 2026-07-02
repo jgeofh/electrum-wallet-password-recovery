@@ -19,3 +19,7 @@ from src.core import (
     derive_key_scrypt,
     load_wordlist,
     parse_wallet_file,
+    run_recovery,
+    SEED_KDF_ITERATIONS,
+    SEED_SALT_LEN,
+    SEED_KEY_LEN,
