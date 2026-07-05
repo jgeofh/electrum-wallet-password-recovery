@@ -40,3 +40,12 @@ class TestRecoveryStrategy(unittest.TestCase):
     
     def test_charset_combinations(self):
         """Test different charset configurations."""
+        strategy = RecoveryStrategy(None)
+        strategy.enable_brute_force(min_length=1, max_length=1, charset="ascii")
+        passwords = list(strategy.generate_passwords(limit=10))
+        self.assertGreater(len(passwords), 0)
+
+
+class TestRecoveryResult(unittest.TestCase):
+    """Tests for RecoveryResult."""
+    
