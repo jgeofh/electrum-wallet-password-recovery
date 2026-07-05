@@ -19,3 +19,6 @@ SEED_SALT_LEN = 32
 SEED_KEY_LEN = 32
 
 
+@dataclass
+class WalletEntry:
+    """Parsed entry from an Electrum wallet file."""
