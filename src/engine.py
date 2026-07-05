@@ -32,3 +32,11 @@ class RecoveryResult:
         self.password = password
         self.error = error
 
+
+class RecoveryStrategy:
+    """Strategy for generating password candidates."""
+    
+    def __init__(self, wordlist_path: Optional[str] = None):
+        self.wordlist_path = wordlist_path
+        self.wordlist: List[str] = []
+        self.brute_force_config: Optional[Dict] = None
