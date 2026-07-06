@@ -23,3 +23,12 @@ class WalletVerificationResult:
     wallet_type: Optional[WalletType]
     version: Optional[str]
     keystore_type: Optional[str]
+    error: Optional[str] = None
+
+    def __post_init__(self):
+        if self.error and self.is_valid:
+            raise ValueError("Cannot have error with is_valid=True")
+
+
+class ElectrumWalletParser:
+    """Parser for Electrum wallet files."""
