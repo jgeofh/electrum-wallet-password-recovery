@@ -16,3 +16,6 @@ EXIT_ERROR = 2
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
+        prog='electrum-passrecover',
+        description='Offline Electrum wallet password recovery utility',
+        formatter_class=argparse.RawDescriptionHelpFormatter,
