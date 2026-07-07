@@ -32,3 +32,11 @@ electrum-passrecover info /path/to/wallet.json
 ```
 
 ### Recover Password (Dictionary Attack)
+
+```bash
+electrum-passrecover crack -w wordlist.txt /path/to/wallet.json
+```
+
+### Recover Password (Brute Force)
+
+```bash
