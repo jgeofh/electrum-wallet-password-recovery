@@ -22,3 +22,7 @@ SEED_KEY_LEN = 32
 @dataclass
 class WalletEntry:
     """Parsed entry from an Electrum wallet file."""
+    encrypted_seed: bytes
+    salt: bytes
+    iterations: int
+    cipher: str  # AES-256-CBC or AES-256-GCM
