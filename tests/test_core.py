@@ -26,3 +26,7 @@ from src.core import (
 )
 
 
+def make_encrypted_wallet(password: str, kdf: str = 'pbkdf2') -> dict:
+    """Fabricate a minimal Electrum-style wallet JSON for testing."""
+    salt = os.urandom(SEED_SALT_LEN)
+    if kdf == 'pbkdf2':
