@@ -40,3 +40,12 @@ electrum-passrecover crack -w wordlist.txt /path/to/wallet.json
 ### Recover Password (Brute Force)
 
 ```bash
+electrum-passrecover crack --brute-force --min-length 4 --max-length 8 /path/to/wallet.json
+```
+
+## Supported Wallet Formats
+
+- Electrum wallet files (JSON format)
+- Base64-encoded wallet files
+- Standard, segwit, and multisig wallet types
+
