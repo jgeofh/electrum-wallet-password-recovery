@@ -49,3 +49,11 @@ electrum-passrecover crack --brute-force --min-length 4 --max-length 8 /path/to/
 - Base64-encoded wallet files
 - Standard, segwit, and multisig wallet types
 
+## Recovery Methods
+
+1. **Dictionary Attack**: Uses a wordlist to try common passwords
+2. **Brute Force**: Systematically tries all possible password combinations
+
+## Contributing
+
+1. Fork the repository
