@@ -30,3 +30,6 @@ def make_encrypted_wallet(password: str, kdf: str = 'pbkdf2') -> dict:
     """Fabricate a minimal Electrum-style wallet JSON for testing."""
     salt = os.urandom(SEED_SALT_LEN)
     if kdf == 'pbkdf2':
+        key = derive_key_pbkdf2(password, salt, SEED_KDF_ITERATIONS)
+    else:
+        key = derive_key_scrypt(password, salt)
