@@ -32,3 +32,11 @@ class WalletVerificationResult:
 
 class ElectrumWalletParser:
     """Parser for Electrum wallet files."""
+    
+    VALID_WALLET_VERSIONS = {"3.3.8", "3.3.9", "3.4.x", "4.0.x", "4.1.x", "4.2.x", "4.3.x"}
+    
+    def __init__(self, wallet_data: bytes):
+        self.wallet_data = wallet_data
+        self._parsed: Optional[Dict[str, Any]] = None
+        self._error: Optional[str] = None
+    
