@@ -37,3 +37,6 @@ def make_encrypted_wallet(password: str, kdf: str = 'pbkdf2') -> dict:
     payload = os.urandom(48)  # fake 48-byte encrypted seed
     mac = hmac.new(key, payload, hashlib.sha256).digest()[:16]
 
+    seed_bytes = salt + payload + mac
+    return {
+        'keystore': {
