@@ -49,3 +49,12 @@ class TestRecoveryStrategy(unittest.TestCase):
 class TestRecoveryResult(unittest.TestCase):
     """Tests for RecoveryResult."""
     
+    def test_success_result(self):
+        """Test successful recovery result."""
+        result = RecoveryResult(success=True, password="test123")
+        self.assertTrue(result.success)
+        self.assertEqual(result.password, "test123")
+        self.assertIsNone(result.error)
+    
+    def test_failure_result(self):
+        """Test failed recovery result."""
