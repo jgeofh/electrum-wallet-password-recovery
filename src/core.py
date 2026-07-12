@@ -26,3 +26,6 @@ class WalletEntry:
     salt: bytes
     iterations: int
     cipher: str  # AES-256-CBC or AES-256-GCM
+    checksum: bytes
+
+
