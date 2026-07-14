@@ -40,3 +40,11 @@ class RecoveryStrategy:
         self.wordlist_path = wordlist_path
         self.wordlist: List[str] = []
         self.brute_force_config: Optional[Dict] = None
+        
+        if wordlist_path:
+            self._load_wordlist()
+    
+    def _load_wordlist(self) -> None:
+        """Load passwords from wordlist file."""
+        try:
+            with open(self.wordlist_path, "r", encoding="utf-8") as f:
