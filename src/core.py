@@ -40,3 +40,11 @@ class ElectrumWalletParser:
         self._parsed: Optional[Dict[str, Any]] = None
         self._error: Optional[str] = None
     
+    def parse(self) -> bool:
+        """Parse the wallet data. Returns True if successful."""
+        try:
+            # Try to decode as JSON directly
+            try:
+                decoded = self.wallet_data.decode('utf-8')
+                self._parsed = json.loads(decoded)
+                return True
