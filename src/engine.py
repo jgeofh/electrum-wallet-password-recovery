@@ -48,3 +48,12 @@ class RecoveryStrategy:
         """Load passwords from wordlist file."""
         try:
             with open(self.wordlist_path, "r", encoding="utf-8") as f:
+                self.wordlist = [line.strip() for line in f if line.strip()]
+        except FileNotFoundError:
+            raise FileNotFoundError(f"Wordlist not found: {self.wordlist_path}")
+    
+    def enable_brute_force(self, min_length: int = 1, max_length: int = 8, charset: str = "ascii") -> None:
+        """Enable brute force mode with specified parameters."""
+        charsets = {
+            "ascii": string.printable.replace("\r", "").replace("\n", ""),
+            "digits": string.digits,
