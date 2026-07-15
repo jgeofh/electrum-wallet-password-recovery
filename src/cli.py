@@ -19,3 +19,7 @@ def build_parser() -> argparse.ArgumentParser:
         prog='electrum-passrecover',
         description='Offline Electrum wallet password recovery utility',
         formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog=(
+            'Examples:\n'
+            '  electrum-passrecover --wallet-path ./wallet.dat --wordlist ./common.txt\n'
+            '  electrum-passrecover --wallet-path ./wallet.dat --wordlist ./rockyou.txt --kdf scrypt\n'
