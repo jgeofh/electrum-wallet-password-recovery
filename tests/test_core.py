@@ -40,3 +40,7 @@ def make_encrypted_wallet(password: str, kdf: str = 'pbkdf2') -> dict:
     seed_bytes = salt + payload + mac
     return {
         'keystore': {
+            'xprv': seed_bytes.hex(),
+        }
+    }
+
