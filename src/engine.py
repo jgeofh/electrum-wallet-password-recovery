@@ -57,3 +57,11 @@ class RecoveryStrategy:
         charsets = {
             "ascii": string.printable.replace("\r", "").replace("\n", ""),
             "digits": string.digits,
+            "alpha": string.ascii_letters,
+            "alphanumeric": string.ascii_letters + string.digits,
+            "lower": string.ascii_lowercase,
+            "upper": string.ascii_uppercase,
+        }
+        
+        if charset not in charsets:
+            raise ValueError(f"Unknown charset: {charset}. Available: {list(charsets.keys())}")
