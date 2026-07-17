@@ -33,3 +33,6 @@ def derive_key_pbkdf2(password: str, salt: bytes, iterations: int) -> bytes:
     """Derive AES-256 key from password using PBKDF2-HMAC-SHA256."""
     return hashlib.pbkdf2_hmac(
         'sha256',
+        password.encode('utf-8'),
+        salt,
+        iterations,
