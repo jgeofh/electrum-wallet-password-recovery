@@ -47,3 +47,7 @@ def make_encrypted_wallet(password: str, kdf: str = 'pbkdf2') -> dict:
 
 def write_wallet_json(data: dict, path: Path) -> None:
     with open(path, 'w', encoding='utf-8') as fh:
+        json.dump(data, fh)
+
+
+def write_wordlist(candidates: list[str], path: Path) -> None:
