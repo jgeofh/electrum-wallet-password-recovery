@@ -48,3 +48,12 @@ class ElectrumWalletParser:
                 decoded = self.wallet_data.decode('utf-8')
                 self._parsed = json.loads(decoded)
                 return True
+            except UnicodeDecodeError:
+                # Try base64 decoded JSON
+                try:
+                    decoded_bytes = base64.b64decode(self.wallet_data)
+                    decoded = decoded_bytes.decode('utf-8')
+                    self._parsed = json.loads(decoded)
+                    return True
+                except Exception:
+                    pass
