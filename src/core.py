@@ -36,3 +36,7 @@ def derive_key_pbkdf2(password: str, salt: bytes, iterations: int) -> bytes:
         password.encode('utf-8'),
         salt,
         iterations,
+        dklen=SEED_KEY_LEN,
+    )
+
+
