@@ -57,3 +57,11 @@ class ElectrumWalletParser:
                     return True
                 except Exception:
                     pass
+            
+            self._error = "Failed to decode wallet data as UTF-8 or Base64"
+            return False
+            
+        except json.JSONDecodeError as e:
+            self._error = f"Invalid JSON in wallet file: {e}"
+            return False
+        except Exception as e:
