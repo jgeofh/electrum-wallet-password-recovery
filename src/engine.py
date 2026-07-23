@@ -65,3 +65,12 @@ class RecoveryStrategy:
         
         if charset not in charsets:
             raise ValueError(f"Unknown charset: {charset}. Available: {list(charsets.keys())}")
+        
+        self.brute_force_config = {
+            "min_length": min_length,
+            "max_length": max_length,
+            "charset": charsets[charset],
+        }
+    
+    def generate_passwords(self, limit: Optional[int] = None) -> Iterable[str]:
+        """Generate password candidates."""
