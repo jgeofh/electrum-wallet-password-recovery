@@ -40,3 +40,6 @@ def derive_key_pbkdf2(password: str, salt: bytes, iterations: int) -> bytes:
     )
 
 
+def derive_key_scrypt(
+    password: str,
+    salt: bytes,
