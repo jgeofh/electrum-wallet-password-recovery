@@ -51,3 +51,6 @@ def write_wallet_json(data: dict, path: Path) -> None:
 
 
 def write_wordlist(candidates: list[str], path: Path) -> None:
+    with open(path, 'w', encoding='utf-8') as fh:
+        fh.write('\n'.join(candidates) + '\n')
+
