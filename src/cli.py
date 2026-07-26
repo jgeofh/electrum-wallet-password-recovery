@@ -14,3 +14,12 @@ def print_result(result: WalletVerificationResult) -> None:
     print(f"\nWallet Verification:")
     print(f"  Valid: {result.is_valid}")
     if result.wallet_type:
+        print(f"  Type: {result.wallet_type.value}")
+    if result.version:
+        print(f"  Version: {result.version}")
+    if result.keystore_type:
+        print(f"  Keystore: {result.keystore_type}")
+    if result.error:
+        print(f"  Error: {result.error}")
+
+
