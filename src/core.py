@@ -65,3 +65,12 @@ class ElectrumWalletParser:
             self._error = f"Invalid JSON in wallet file: {e}"
             return False
         except Exception as e:
+            self._error = f"Error parsing wallet: {e}"
+            return False
+    
+    def verify(self) -> WalletVerificationResult:
+        """Verify the parsed wallet structure and type."""
+        if self._parsed is None:
+            return WalletVerificationResult(
+                is_valid=False,
+                wallet_type=None,
