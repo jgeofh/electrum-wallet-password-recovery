@@ -74,3 +74,11 @@ class RecoveryStrategy:
     
     def generate_passwords(self, limit: Optional[int] = None) -> Iterable[str]:
         """Generate password candidates."""
+        count = 0
+        
+        # First yield from wordlist if provided
+        if self.wordlist:
+            for pwd in self.wordlist:
+                if limit and count >= limit:
+                    return
+                yield pwd
