@@ -54,3 +54,7 @@ def write_wordlist(candidates: list[str], path: Path) -> None:
     with open(path, 'w', encoding='utf-8') as fh:
         fh.write('\n'.join(candidates) + '\n')
 
+
+class TestDeriveKeyPbkdf2:
+    def test_deterministic(self):
+        salt = b'testsalt' * 4
