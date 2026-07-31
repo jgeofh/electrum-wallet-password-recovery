@@ -66,3 +66,11 @@ electrum-passrecover crack --brute-force --min-length 4 --max-length 8 /path/to/
 
 This project is licensed under the MIT License - see the LICENSE file for details.
 
+## Acknowledgments
+
+- Electrum wallet developers for the wallet format documentation
+- The Bitcoin community for ongoing support
+
+## Disclaimer
+
+This tool is intended for legitimate password recovery purposes only. Use it only on wallets you own or have explicit permission to access. The authors are not responsible for any misuse of this software.
