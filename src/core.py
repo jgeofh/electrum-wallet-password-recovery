@@ -47,3 +47,6 @@ def derive_key_scrypt(
     r: int = 8,
     p: int = 1,
 ) -> bytes:
+    """Derive AES-256 key from password using scrypt."""
+    return hashlib.scrypt(
+        password.encode('utf-8'),
