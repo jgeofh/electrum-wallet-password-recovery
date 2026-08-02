@@ -58,3 +58,6 @@ def write_wordlist(candidates: list[str], path: Path) -> None:
 class TestDeriveKeyPbkdf2:
     def test_deterministic(self):
         salt = b'testsalt' * 4
+        k1 = derive_key_pbkdf2('hunter2', salt, 1000)
+        k2 = derive_key_pbkdf2('hunter2', salt, 1000)
+        assert k1 == k2
