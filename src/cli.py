@@ -23,3 +23,11 @@ def print_result(result: WalletVerificationResult) -> None:
         print(f"  Error: {result.error}")
 
 
+def cmd_verify(args: argparse.Namespace) -> int:
+    """Handle the 'verify' command."""
+    result = verify_wallet_file(args.wallet)
+    print_result(result)
+    return 0 if result.is_valid else 1
+
+
+def cmd_info(args: argparse.Namespace) -> int:
