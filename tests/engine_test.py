@@ -58,3 +58,11 @@ class TestRecoveryResult(unittest.TestCase):
     
     def test_failure_result(self):
         """Test failed recovery result."""
+        result = RecoveryResult(success=False, error="Max attempts exceeded")
+        self.assertFalse(result.success)
+        self.assertIsNone(result.password)
+        self.assertEqual(result.error, "Max attempts exceeded")
+
+
+if __name__ == "__main__":
+    unittest.main()
