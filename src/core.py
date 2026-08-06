@@ -50,3 +50,7 @@ def derive_key_scrypt(
     """Derive AES-256 key from password using scrypt."""
     return hashlib.scrypt(
         password.encode('utf-8'),
+        salt=salt,
+        n=n,
+        r=r,
+        p=p,
