@@ -61,3 +61,7 @@ class TestDeriveKeyPbkdf2:
         k1 = derive_key_pbkdf2('hunter2', salt, 1000)
         k2 = derive_key_pbkdf2('hunter2', salt, 1000)
         assert k1 == k2
+
+    def test_length(self):
+        salt = os.urandom(32)
+        key = derive_key_pbkdf2('password', salt, 100)
