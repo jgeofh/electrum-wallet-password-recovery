@@ -26,3 +26,7 @@ def build_parser() -> argparse.ArgumentParser:
         ),
     )
     parser.add_argument(
+        '--wallet-path',
+        required=True,
+        type=Path,
+        metavar='FILE',
