@@ -30,3 +30,7 @@ def build_parser() -> argparse.ArgumentParser:
         required=True,
         type=Path,
         metavar='FILE',
+        help='Path to Electrum wallet file',
+    )
+    parser.add_argument(
+        '--wordlist',
