@@ -31,3 +31,11 @@ def cmd_verify(args: argparse.Namespace) -> int:
 
 
 def cmd_info(args: argparse.Namespace) -> int:
+    """Handle the 'info' command."""
+    try:
+        with open(args.wallet, 'rb') as f:
+            data = f.read()
+        
+        parser = ElectrumWalletParser(data)
+        if not parser.parse():
+            print(f"Error: {parser.get_error()}", file=sys.stderr)
