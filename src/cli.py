@@ -39,3 +39,11 @@ def cmd_info(args: argparse.Namespace) -> int:
         parser = ElectrumWalletParser(data)
         if not parser.parse():
             print(f"Error: {parser.get_error()}", file=sys.stderr)
+            return 1
+        
+        result = parser.verify()
+        print_result(result)
+        
+        # Additional details
+        is_encrypted, enc_type = parser.get_encryption_info()
+        print(f"\nEncryption:")
