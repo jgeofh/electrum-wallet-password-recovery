@@ -54,3 +54,6 @@ def derive_key_scrypt(
         n=n,
         r=r,
         p=p,
+        dklen=SEED_KEY_LEN,
+    )
+
