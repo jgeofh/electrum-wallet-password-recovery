@@ -91,3 +91,11 @@ class ElectrumWalletParser:
                 error=f"Missing required keys: {missing}"
             )
         
+        # Determine wallet type
+        wallet_type_str = self._parsed.get("wallet_type", "")
+        wallet_type = self._identify_wallet_type(wallet_type_str)
+        
+        # Get version
+        version = self._parsed.get("wallet_type")
+        if isinstance(version, dict):
+            version = version.get("v", "")
