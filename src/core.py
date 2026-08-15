@@ -82,3 +82,12 @@ class ElectrumWalletParser:
         # Check for required fields
         required_keys = ["wallet_type", "keystore", "wallet_type"]
         missing = [k for k in required_keys if k not in self._parsed]
+        if missing:
+            return WalletVerificationResult(
+                is_valid=False,
+                wallet_type=None,
+                version=None,
+                keystore_type=None,
+                error=f"Missing required keys: {missing}"
+            )
+        
