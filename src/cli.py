@@ -34,3 +34,6 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         '--wordlist',
+        required=True,
+        type=Path,
+        metavar='FILE',
