@@ -61,3 +61,6 @@ def derive_key_scrypt(
 def verify_checksum(key: bytes, encrypted_seed: bytes, expected: bytes) -> bool:
     """Verify HMAC-SHA256 checksum of decrypted seed."""
     mac = hmac.new(key, encrypted_seed, hashlib.sha256).digest()
+    return hmac.compare_digest(mac[:16], expected[:16])
+
+
