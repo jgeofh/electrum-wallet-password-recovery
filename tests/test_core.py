@@ -65,3 +65,6 @@ class TestDeriveKeyPbkdf2:
     def test_length(self):
         salt = os.urandom(32)
         key = derive_key_pbkdf2('password', salt, 100)
+        assert len(key) == SEED_KEY_LEN
+
+    def test_different_passwords_differ(self):
