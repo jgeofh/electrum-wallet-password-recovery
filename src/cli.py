@@ -47,3 +47,12 @@ def cmd_info(args: argparse.Namespace) -> int:
         # Additional details
         is_encrypted, enc_type = parser.get_encryption_info()
         print(f"\nEncryption:")
+        print(f"  Encrypted: {is_encrypted}")
+        if enc_type:
+            print(f"  Type: {enc_type}")
+        
+        addresses = parser.get_addresses()
+        if addresses:
+            print(f"\nAddresses ({len(addresses)}):")
+            for addr in addresses[:10]:
+                print(f"  - {addr}")
