@@ -64,3 +64,7 @@ def verify_checksum(key: bytes, encrypted_seed: bytes, expected: bytes) -> bool:
     return hmac.compare_digest(mac[:16], expected[:16])
 
 
+def parse_wallet_file(wallet_path: Path) -> Optional[WalletEntry]:
+    """Parse Electrum wallet JSON and extract encrypted seed entry."""
+    try:
+        with open(wallet_path, 'r', encoding='utf-8') as fh:
