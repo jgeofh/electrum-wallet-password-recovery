@@ -56,3 +56,11 @@ def cmd_info(args: argparse.Namespace) -> int:
             print(f"\nAddresses ({len(addresses)}):")
             for addr in addresses[:10]:
                 print(f"  - {addr}")
+            if len(addresses) > 10:
+                print(f"  ... and {len(addresses) - 10} more")
+        
+        return 0
+    except Exception as e:
+        print(f"Error: {e}", file=sys.stderr)
+        return 1
+
