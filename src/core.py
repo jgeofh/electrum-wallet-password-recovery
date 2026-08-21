@@ -68,3 +68,6 @@ def parse_wallet_file(wallet_path: Path) -> Optional[WalletEntry]:
     """Parse Electrum wallet JSON and extract encrypted seed entry."""
     try:
         with open(wallet_path, 'r', encoding='utf-8') as fh:
+            data = json.load(fh)
+    except (json.JSONDecodeError, OSError):
+        return None
