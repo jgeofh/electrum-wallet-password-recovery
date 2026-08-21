@@ -82,3 +82,11 @@ class RecoveryStrategy:
                 if limit and count >= limit:
                     return
                 yield pwd
+                count += 1
+        
+        # Then generate brute force if configured
+        if self.brute_force_config:
+            min_len = self.brute_force_config["min_length"]
+            max_len = self.brute_force_config["max_length"]
+            charset = self.brute_force_config["charset"]
+            
