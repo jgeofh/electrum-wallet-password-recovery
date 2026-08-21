@@ -99,3 +99,11 @@ class ElectrumWalletParser:
         version = self._parsed.get("wallet_type")
         if isinstance(version, dict):
             version = version.get("v", "")
+        elif isinstance(version, str):
+            # Extract version if embedded in string
+            version = None
+        
+        # Get keystore type
+        keystore = self._parsed.get("keystore", {})
+        if isinstance(keystore, dict):
+            keystore_type = keystore.get("type")
