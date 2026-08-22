@@ -24,3 +24,11 @@ class TestElectrumWalletParser(unittest.TestCase):
                 "xprv": "xprv9s21ZrQH143K3gQbPjRZ3fNc6Hb4j5k"
             },
             "addresses": ["1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa"]
+        }
+        
+        parser = ElectrumWalletParser(json.dumps(wallet_data).encode())
+        self.assertTrue(parser.parse())
+        
+        result = parser.verify()
+        self.assertTrue(result.is_valid)
+        self.assertEqual(result.wallet_type, WalletType.STANDARD)
