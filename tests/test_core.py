@@ -72,3 +72,6 @@ class TestDeriveKeyPbkdf2:
         k1 = derive_key_pbkdf2('abc', salt, 100)
         k2 = derive_key_pbkdf2('xyz', salt, 100)
         assert k1 != k2
+
+
+class TestDeriveKeyScrypt:
