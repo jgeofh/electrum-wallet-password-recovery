@@ -71,3 +71,7 @@ def parse_wallet_file(wallet_path: Path) -> Optional[WalletEntry]:
             data = json.load(fh)
     except (json.JSONDecodeError, OSError):
         return None
+
+    # Standard Electrum wallet storage layout
+    keystore = data.get('keystore', {})
+    encrypted_seed = keystore.get('xprv') or keystore.get('seed')
