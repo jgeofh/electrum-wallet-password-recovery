@@ -75,3 +75,6 @@ def parse_wallet_file(wallet_path: Path) -> Optional[WalletEntry]:
     # Standard Electrum wallet storage layout
     keystore = data.get('keystore', {})
     encrypted_seed = keystore.get('xprv') or keystore.get('seed')
+    if not encrypted_seed:
+        return None
+
