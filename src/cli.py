@@ -64,3 +64,11 @@ def cmd_info(args: argparse.Namespace) -> int:
         print(f"Error: {e}", file=sys.stderr)
         return 1
 
+
+def cmd_crack(args: argparse.Namespace) -> int:
+    """Handle the 'crack' (password recovery) command."""
+    try:
+        with open(args.wallet, 'rb') as f:
+            data = f.read()
+        
+        parser = ElectrumWalletParser(data)
