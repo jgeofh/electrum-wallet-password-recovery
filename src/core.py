@@ -107,3 +107,12 @@ class ElectrumWalletParser:
         keystore = self._parsed.get("keystore", {})
         if isinstance(keystore, dict):
             keystore_type = keystore.get("type")
+        else:
+            keystore_type = None
+        
+        return WalletVerificationResult(
+            is_valid=True,
+            wallet_type=wallet_type,
+            version=version,
+            keystore_type=keystore_type
+        )
