@@ -75,3 +75,7 @@ class TestDeriveKeyPbkdf2:
 
 
 class TestDeriveKeyScrypt:
+    def test_deterministic(self):
+        salt = b'scryptsalt12345678901234567890ab'
+        k1 = derive_key_scrypt('passphrase', salt)
+        k2 = derive_key_scrypt('passphrase', salt)
