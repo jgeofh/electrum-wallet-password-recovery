@@ -72,3 +72,11 @@ def cmd_crack(args: argparse.Namespace) -> int:
             data = f.read()
         
         parser = ElectrumWalletParser(data)
+        if not parser.parse():
+            print(f"Error parsing wallet: {parser.get_error()}", file=sys.stderr)
+            return 1
+        
+        is_encrypted, _ = parser.get_encryption_info()
+        if not is_encrypted:
+            print("Warning: Wallet does not appear to be encrypted")
+        
