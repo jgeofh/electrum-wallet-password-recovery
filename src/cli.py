@@ -80,3 +80,11 @@ def cmd_crack(args: argparse.Namespace) -> int:
         if not is_encrypted:
             print("Warning: Wallet does not appear to be encrypted")
         
+        # Build strategy
+        strategy = RecoveryStrategy(args.wordlist)
+        
+        if args.brute_force:
+            strategy.enable_brute_force(
+                min_length=args.min_length,
+                max_length=args.max_length,
+                charset=args.charset
