@@ -78,3 +78,7 @@ def parse_wallet_file(wallet_path: Path) -> Optional[WalletEntry]:
     if not encrypted_seed:
         return None
 
+    # Extract salt from wallet.dat style storage
+    seed_bytes = bytes.fromhex(encrypted_seed) if isinstance(encrypted_seed, str) else b''
+    if len(seed_bytes) < SEED_SALT_LEN + 16:
+        return None
