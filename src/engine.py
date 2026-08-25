@@ -90,3 +90,12 @@ class RecoveryStrategy:
             max_len = self.brute_force_config["max_length"]
             charset = self.brute_force_config["charset"]
             
+            for length in range(min_len, max_len + 1):
+                for combo in itertools.product(charset, repeat=length):
+                    if limit and count >= limit:
+                        return
+                    yield "".join(combo)
+                    count += 1
+    
+    def has_wordlist(self) -> bool:
+        """Check if wordlist strategy is active."""
