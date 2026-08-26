@@ -79,3 +79,7 @@ class TestDeriveKeyScrypt:
         salt = b'scryptsalt12345678901234567890ab'
         k1 = derive_key_scrypt('passphrase', salt)
         k2 = derive_key_scrypt('passphrase', salt)
+        assert k1 == k2
+
+    def test_length(self):
+        salt = os.urandom(32)
