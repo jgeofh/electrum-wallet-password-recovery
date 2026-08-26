@@ -32,3 +32,12 @@ class TestElectrumWalletParser(unittest.TestCase):
         result = parser.verify()
         self.assertTrue(result.is_valid)
         self.assertEqual(result.wallet_type, WalletType.STANDARD)
+    
+    def test_parse_valid_segwit_wallet(self):
+        """Test parsing a segwit wallet."""
+        wallet_data = {
+            "wallet_type": "p2sh-segwit",
+            "keystore": {
+                "type": "p2sh-segwit"
+            }
+        }
