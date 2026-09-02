@@ -99,3 +99,11 @@ class RecoveryStrategy:
     
     def has_wordlist(self) -> bool:
         """Check if wordlist strategy is active."""
+        return bool(self.wordlist)
+    
+    def has_brute_force(self) -> bool:
+        """Check if brute force strategy is active."""
+        return self.brute_force_config is not None
+
+
+class RecoveryEngine:
