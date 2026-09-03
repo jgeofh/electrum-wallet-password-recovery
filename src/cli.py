@@ -41,3 +41,6 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         '--kdf',
+        choices=['pbkdf2', 'scrypt'],
+        default='pbkdf2',
+        help='Key derivation function used by the wallet (default: pbkdf2)',
