@@ -88,3 +88,12 @@ def cmd_crack(args: argparse.Namespace) -> int:
                 min_length=args.min_length,
                 max_length=args.max_length,
                 charset=args.charset
+            )
+        
+        engine = RecoveryEngine(parser)
+        result = engine.recover_password(strategy)
+        
+        if result.success:
+            print(f"\nPassword recovered: {result.password}")
+            return 0
+        else:
