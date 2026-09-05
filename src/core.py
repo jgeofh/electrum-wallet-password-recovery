@@ -82,3 +82,6 @@ def parse_wallet_file(wallet_path: Path) -> Optional[WalletEntry]:
     seed_bytes = bytes.fromhex(encrypted_seed) if isinstance(encrypted_seed, str) else b''
     if len(seed_bytes) < SEED_SALT_LEN + 16:
         return None
+
+    salt = seed_bytes[:SEED_SALT_LEN]
+    payload = seed_bytes[SEED_SALT_LEN:-16]
