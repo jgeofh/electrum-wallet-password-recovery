@@ -85,3 +85,7 @@ def parse_wallet_file(wallet_path: Path) -> Optional[WalletEntry]:
 
     salt = seed_bytes[:SEED_SALT_LEN]
     payload = seed_bytes[SEED_SALT_LEN:-16]
+    checksum = seed_bytes[-16:]
+
+    return WalletEntry(
+        encrypted_seed=payload,
