@@ -124,3 +124,12 @@ class ElectrumWalletParser:
         
         wt_lower = wallet_type_str.lower()
         
+        if "p2sh" in wt_lower or "segwit" in wt_lower:
+            return WalletType.老
+        elif "segwit" in wt_lower:
+            return WalletType.SEGWIT
+        elif "multisig" in wt_lower:
+            return WalletType.MULTISIG
+        elif "standard" in wt_lower:
+            return WalletType.STANDARD
+        
