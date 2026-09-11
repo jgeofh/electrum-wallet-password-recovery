@@ -116,3 +116,11 @@ class ElectrumWalletParser:
             version=version,
             keystore_type=keystore_type
         )
+    
+    def _identify_wallet_type(self, wallet_type_str: str) -> WalletType:
+        """Identify the Electrum wallet type from the type string."""
+        if not isinstance(wallet_type_str, str):
+            return WalletType.OTHER
+        
+        wt_lower = wallet_type_str.lower()
+        
