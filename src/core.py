@@ -92,3 +92,7 @@ def parse_wallet_file(wallet_path: Path) -> Optional[WalletEntry]:
         salt=salt,
         iterations=SEED_KDF_ITERATIONS,
         cipher='AES-256-CBC',
+        checksum=checksum,
+    )
+
+
