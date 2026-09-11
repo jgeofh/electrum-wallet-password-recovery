@@ -44,3 +44,7 @@ def build_parser() -> argparse.ArgumentParser:
         choices=['pbkdf2', 'scrypt'],
         default='pbkdf2',
         help='Key derivation function used by the wallet (default: pbkdf2)',
+    )
+    parser.add_argument(
+        '--max-attempts',
+        type=int,
