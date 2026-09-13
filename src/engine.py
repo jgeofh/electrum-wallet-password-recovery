@@ -116,3 +116,11 @@ class RecoveryEngine:
         self._stored_hash = parser.get_stored_hash()
     
     def recover_password(self, strategy: RecoveryStrategy, max_attempts: int = 10000) -> RecoveryResult:
+        """Attempt to recover the wallet password."""
+        if not self._is_encrypted:
+            return RecoveryResult(
+                success=False,
+                error="Wallet does not appear to be encrypted"
+            )
+        
+        if not strategy.has_wordlist() and not strategy.has_brute_force():
