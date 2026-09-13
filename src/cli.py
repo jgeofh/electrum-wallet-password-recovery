@@ -48,3 +48,6 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         '--max-attempts',
         type=int,
+        default=None,
+        metavar='N',
+        help='Limit the number of password candidates tried',
