@@ -133,3 +133,11 @@ class ElectrumWalletParser:
         elif "standard" in wt_lower:
             return WalletType.STANDARD
         
+        return WalletType.OTHER
+    
+    def get_encryption_info(self) -> Tuple[bool, Optional[str]]:
+        """Check if wallet is encrypted and return encryption type."""
+        if self._parsed is None:
+            return False, None
+        
+        # Check for encrypted fields
