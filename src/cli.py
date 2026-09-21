@@ -51,3 +51,7 @@ def build_parser() -> argparse.ArgumentParser:
         default=None,
         metavar='N',
         help='Limit the number of password candidates tried',
+    )
+    parser.add_argument(
+        '--version',
+        action='version',
