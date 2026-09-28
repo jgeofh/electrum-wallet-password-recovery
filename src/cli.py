@@ -97,3 +97,11 @@ def cmd_crack(args: argparse.Namespace) -> int:
             print(f"\nPassword recovered: {result.password}")
             return 0
         else:
+            print(f"\nRecovery failed: {result.error}")
+            return 1
+            
+    except FileNotFoundError:
+        print(f"Error: Wallet file not found: {args.wallet}", file=sys.stderr)
+        return 1
+    except Exception as e:
+        print(f"Error: {e}", file=sys.stderr)
