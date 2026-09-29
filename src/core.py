@@ -141,3 +141,11 @@ class ElectrumWalletParser:
             return False, None
         
         # Check for encrypted fields
+        encrypted_fields = ["xprv", "priv", "seed", "password"]
+        keystore = self._parsed.get("keystore", {})
+        
+        # Look for encryption-related keys
+        if isinstance(keystore, dict):
+            if keystore.get("lock") is True:
+                return True, "lock"
+            
