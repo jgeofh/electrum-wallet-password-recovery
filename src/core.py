@@ -99,3 +99,7 @@ def parse_wallet_file(wallet_path: Path) -> Optional[WalletEntry]:
 def load_wordlist(wordlist_path: Path) -> Iterator[str]:
     """Lazily yield password candidates from a wordlist file."""
     with open(wordlist_path, 'r', encoding='utf-8', errors='replace') as fh:
+        for line in fh:
+            candidate = line.rstrip('\n')
+            if candidate:
+                yield candidate
