@@ -124,3 +124,12 @@ class RecoveryEngine:
             )
         
         if not strategy.has_wordlist() and not strategy.has_brute_force():
+            return RecoveryResult(
+                success=False,
+                error="No recovery strategy configured"
+            )
+        
+        attempt_count = 0
+        
+        for password in strategy.generate_passwords():
+            attempt_count += 1
