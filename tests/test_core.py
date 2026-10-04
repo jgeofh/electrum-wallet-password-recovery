@@ -49,3 +49,12 @@ class TestElectrumWalletParser(unittest.TestCase):
         self.assertTrue(result.is_valid)
         self.assertEqual(result.wallet_type, WalletType.老)
     
+    def test_parse_multisig_wallet(self):
+        """Test parsing a multisig wallet."""
+        wallet_data = {
+            "wallet_type": "multisig 2 of 3",
+            "keystore": {
+                "type": "multisig"
+            }
+        }
+        
