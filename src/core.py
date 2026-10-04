@@ -103,3 +103,6 @@ def load_wordlist(wordlist_path: Path) -> Iterator[str]:
             candidate = line.rstrip('\n')
             if candidate:
                 yield candidate
+
+
+def attempt_recovery(entry: WalletEntry, password: str, kdf: str = 'pbkdf2') -> bool:
