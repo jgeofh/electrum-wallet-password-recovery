@@ -149,3 +149,12 @@ class ElectrumWalletParser:
             if keystore.get("lock") is True:
                 return True, "lock"
             
+            # Check for encrypted seed or xprv
+            for field in encrypted_fields:
+                if field in keystore:
+                    value = keystore[field]
+                    if isinstance(value, str) and value.startswith("encrypted:"):
+                        return True, "encrypted_payload"
+        
+        # Check top-level encrypted fields
+        if self._parsed.get("encrypted") is True:
