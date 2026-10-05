@@ -83,3 +83,6 @@ class TestDeriveKeyScrypt:
 
     def test_length(self):
         salt = os.urandom(32)
+        key = derive_key_scrypt('pass', salt)
+        assert len(key) == SEED_KEY_LEN
+
