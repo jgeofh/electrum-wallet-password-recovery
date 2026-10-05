@@ -58,3 +58,7 @@ def build_parser() -> argparse.ArgumentParser:
         version='electrum-passrecover v2.2.1',
     )
     return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
