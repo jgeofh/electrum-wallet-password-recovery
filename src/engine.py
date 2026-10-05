@@ -133,3 +133,11 @@ class RecoveryEngine:
         
         for password in strategy.generate_passwords():
             attempt_count += 1
+            
+            if self._try_password(password):
+                return RecoveryResult(success=True, password=password)
+            
+            if attempt_count >= max_attempts:
+                break
+        
+        return RecoveryResult(
