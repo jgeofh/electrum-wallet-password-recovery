@@ -105,3 +105,11 @@ def cmd_crack(args: argparse.Namespace) -> int:
         return 1
     except Exception as e:
         print(f"Error: {e}", file=sys.stderr)
+        return 1
+
+
+def main() -> int:
+    """Main entry point for the CLI."""
+    parser = argparse.ArgumentParser(
+        prog="electrum-passrecover",
+        description="Electrum wallet password recovery tool"
