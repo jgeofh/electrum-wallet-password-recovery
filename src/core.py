@@ -106,3 +106,7 @@ def load_wordlist(wordlist_path: Path) -> Iterator[str]:
 
 
 def attempt_recovery(entry: WalletEntry, password: str, kdf: str = 'pbkdf2') -> bool:
+    """Try a single password against a wallet entry. Return True on match."""
+    if kdf == 'pbkdf2':
+        key = derive_key_pbkdf2(password, entry.salt, entry.iterations)
+    elif kdf == 'scrypt':
