@@ -66,3 +66,12 @@ class TestElectrumWalletParser(unittest.TestCase):
         self.assertEqual(result.wallet_type, WalletType.MULTISIG)
     
     def test_parse_base64_encoded_wallet(self):
+        """Test parsing a base64-encoded wallet."""
+        wallet_data = {
+            "wallet_type": "standard",
+            "keystore": {"type": "standard"}
+        }
+        encoded = base64.b64encode(json.dumps(wallet_data).encode())
+        
+        parser = ElectrumWalletParser(encoded)
+        self.assertTrue(parser.parse())
