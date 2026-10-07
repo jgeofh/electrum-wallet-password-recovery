@@ -110,3 +110,6 @@ def attempt_recovery(entry: WalletEntry, password: str, kdf: str = 'pbkdf2') -> 
     if kdf == 'pbkdf2':
         key = derive_key_pbkdf2(password, entry.salt, entry.iterations)
     elif kdf == 'scrypt':
+        key = derive_key_scrypt(password, entry.salt)
+    else:
+        raise ValueError(f'Unknown KDF: {kdf}')
