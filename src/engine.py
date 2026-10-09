@@ -141,3 +141,11 @@ class RecoveryEngine:
                 break
         
         return RecoveryResult(
+            success=False,
+            error=f"Password not found within {attempt_count} attempts"
+        )
+    
+    def _try_password(self, password: str) -> bool:
+        """Try a password against the wallet's encryption."""
+        # For Electrum wallets, we need to check if the password produces
+        # a valid decryption. Since we don't have the actual encrypted data
