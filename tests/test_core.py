@@ -86,3 +86,7 @@ class TestDeriveKeyScrypt:
         key = derive_key_scrypt('pass', salt)
         assert len(key) == SEED_KEY_LEN
 
+
+class TestParseWalletFile:
+    def test_valid_wallet(self, tmp_path):
+        data = make_encrypted_wallet('correct_horse')
