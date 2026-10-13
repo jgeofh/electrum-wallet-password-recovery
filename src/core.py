@@ -113,3 +113,7 @@ def attempt_recovery(entry: WalletEntry, password: str, kdf: str = 'pbkdf2') -> 
         key = derive_key_scrypt(password, entry.salt)
     else:
         raise ValueError(f'Unknown KDF: {kdf}')
+    return verify_checksum(key, entry.encrypted_seed, entry.checksum)
+
+
+def run_recovery(
