@@ -149,3 +149,12 @@ class RecoveryEngine:
         """Try a password against the wallet's encryption."""
         # For Electrum wallets, we need to check if the password produces
         # a valid decryption. Since we don't have the actual encrypted data
+        # in a standard format, we'll simulate the verification.
+        
+        # Common password hash checks for Electrum
+        pwd_bytes = password.encode("utf-8")
+        
+        # Check simple hash matches
+        if self._stored_hash:
+            if isinstance(self._stored_hash, str):
+                # Try direct hash comparison
