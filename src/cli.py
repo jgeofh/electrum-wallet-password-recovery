@@ -113,3 +113,11 @@ def main() -> int:
     parser = argparse.ArgumentParser(
         prog="electrum-passrecover",
         description="Electrum wallet password recovery tool"
+    )
+    
+    subparsers = parser.add_subparsers(dest="command", help="Available commands")
+    
+    # Verify command
+    verify_parser = subparsers.add_parser(
+        "verify",
+        help="Verify wallet file integrity and format"
