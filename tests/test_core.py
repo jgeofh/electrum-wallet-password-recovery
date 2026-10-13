@@ -90,3 +90,6 @@ class TestDeriveKeyScrypt:
 class TestParseWalletFile:
     def test_valid_wallet(self, tmp_path):
         data = make_encrypted_wallet('correct_horse')
+        wpath = tmp_path / 'wallet.dat'
+        write_wallet_json(data, wpath)
+        entry = parse_wallet_file(wpath)
