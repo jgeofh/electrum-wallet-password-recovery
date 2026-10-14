@@ -75,3 +75,11 @@ class TestElectrumWalletParser(unittest.TestCase):
         
         parser = ElectrumWalletParser(encoded)
         self.assertTrue(parser.parse())
+        
+        result = parser.verify()
+        self.assertTrue(result.is_valid)
+    
+    def test_parse_invalid_json(self):
+        """Test parsing invalid JSON."""
+        parser = ElectrumWalletParser(b"{invalid json}")
+        self.assertFalse(parser.parse())
