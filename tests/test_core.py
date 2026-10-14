@@ -83,3 +83,12 @@ class TestElectrumWalletParser(unittest.TestCase):
         """Test parsing invalid JSON."""
         parser = ElectrumWalletParser(b"{invalid json}")
         self.assertFalse(parser.parse())
+        self.assertIsNotNone(parser.get_error())
+    
+    def test_get_encryption_info_unencrypted(self):
+        """Test encryption detection for unencrypted wallet."""
+        wallet_data = {
+            "wallet_type": "standard",
+            "keystore": {
+                "type": "standard",
+                "xprv": "xprv9s21ZrQH143K3gQbPjRZ3fNc6Hb4j5k"
