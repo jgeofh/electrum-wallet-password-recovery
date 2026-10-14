@@ -65,3 +65,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     wallet_path: Path = args.wallet_path
+    wordlist_path: Path = args.wordlist
+
+    if not wallet_path.is_file():
+        print(f'[error] Wallet file not found: {wallet_path}', file=sys.stderr)
