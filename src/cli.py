@@ -69,3 +69,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if not wallet_path.is_file():
         print(f'[error] Wallet file not found: {wallet_path}', file=sys.stderr)
+        return EXIT_ERROR
+
+    if not wordlist_path.is_file():
+        print(f'[error] Wordlist not found: {wordlist_path}', file=sys.stderr)
