@@ -93,3 +93,7 @@ class TestParseWalletFile:
         wpath = tmp_path / 'wallet.dat'
         write_wallet_json(data, wpath)
         entry = parse_wallet_file(wpath)
+        assert entry is not None
+        assert isinstance(entry.salt, bytes)
+        assert len(entry.salt) == SEED_SALT_LEN
+
