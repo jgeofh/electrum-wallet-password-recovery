@@ -158,3 +158,11 @@ class ElectrumWalletParser:
         
         # Check top-level encrypted fields
         if self._parsed.get("encrypted") is True:
+            return True, self._parsed.get("encryption", "unknown")
+        
+        return False, None
+    
+    def get_stored_hash(self) -> Optional[str]:
+        """Extract the password hash/checksum from the wallet if present."""
+        if self._parsed is None:
+            return None
