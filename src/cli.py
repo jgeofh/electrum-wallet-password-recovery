@@ -121,3 +121,11 @@ def main() -> int:
     verify_parser = subparsers.add_parser(
         "verify",
         help="Verify wallet file integrity and format"
+    )
+    verify_parser.add_argument(
+        "wallet",
+        help="Path to Electrum wallet file"
+    )
+    verify_parser.set_defaults(func=cmd_verify)
+    
+    # Info command
