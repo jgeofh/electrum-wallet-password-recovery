@@ -76,3 +76,7 @@ def main(argv: list[str] | None = None) -> int:
         return EXIT_ERROR
 
     print(f'[*] Wallet: {wallet_path}')
+    print(f'[*] Wordlist: {wordlist_path}')
+    print(f'[*] KDF: {args.kdf.upper()}')
+    print('[*] Starting recovery scan...')
+
