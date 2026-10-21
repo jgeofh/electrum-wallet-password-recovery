@@ -158,3 +158,11 @@ class RecoveryEngine:
         if self._stored_hash:
             if isinstance(self._stored_hash, str):
                 # Try direct hash comparison
+                if hashlib.sha256(pwd_bytes).hexdigest() == self._stored_hash:
+                    return True
+                
+                # Try other common hashes
+                for hash_func in [hashlib.md5, hashlib.sha1, hashlib.sha256]:
+                    if hash_func(pwd_bytes).hexdigest() == self._stored_hash:
+                        return True
+                
