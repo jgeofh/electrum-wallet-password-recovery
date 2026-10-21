@@ -129,3 +129,12 @@ def main() -> int:
     verify_parser.set_defaults(func=cmd_verify)
     
     # Info command
+    info_parser = subparsers.add_parser(
+        "info",
+        help="Display detailed wallet information"
+    )
+    info_parser.add_argument(
+        "wallet",
+        help="Path to Electrum wallet file"
+    )
+    info_parser.set_defaults(func=cmd_info)
