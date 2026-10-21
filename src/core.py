@@ -117,3 +117,6 @@ def attempt_recovery(entry: WalletEntry, password: str, kdf: str = 'pbkdf2') -> 
 
 
 def run_recovery(
+    wallet_path: Path,
+    wordlist_path: Path,
+    kdf: str = 'pbkdf2',
