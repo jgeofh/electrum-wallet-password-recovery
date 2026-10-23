@@ -97,3 +97,6 @@ class TestParseWalletFile:
         assert isinstance(entry.salt, bytes)
         assert len(entry.salt) == SEED_SALT_LEN
 
+    def test_missing_keystore_returns_none(self, tmp_path):
+        wpath = tmp_path / 'wallet.dat'
+        write_wallet_json({}, wpath)
