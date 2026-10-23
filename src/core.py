@@ -120,3 +120,7 @@ def run_recovery(
     wallet_path: Path,
     wordlist_path: Path,
     kdf: str = 'pbkdf2',
+    max_attempts: Optional[int] = None,
+) -> Optional[str]:
+    """Full recovery pipeline. Returns the matching password or None."""
+    entry = parse_wallet_file(wallet_path)
