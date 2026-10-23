@@ -166,3 +166,12 @@ class ElectrumWalletParser:
         """Extract the password hash/checksum from the wallet if present."""
         if self._parsed is None:
             return None
+        
+        keystore = self._parsed.get("keystore", {})
+        if isinstance(keystore, dict):
+            # Some versions store a password hash
+            for field in ["password_hash", "checksum", "iv", "salt"]:
+                if field in keystore:
+                    return keystore[field]
+        
+        return None
