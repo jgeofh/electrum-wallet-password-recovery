@@ -175,3 +175,11 @@ class ElectrumWalletParser:
                     return keystore[field]
         
         return None
+    
+    def get_addresses(self) -> list:
+        """Extract stored addresses from wallet."""
+        if self._parsed is None:
+            return []
+        
+        addresses = []
+        
