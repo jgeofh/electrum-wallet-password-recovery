@@ -100,3 +100,7 @@ class TestParseWalletFile:
     def test_missing_keystore_returns_none(self, tmp_path):
         wpath = tmp_path / 'wallet.dat'
         write_wallet_json({}, wpath)
+        entry = parse_wallet_file(wpath)
+        assert entry is None
+
+    def test_invalid_json_returns_none(self, tmp_path):
