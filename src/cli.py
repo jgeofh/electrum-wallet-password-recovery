@@ -80,3 +80,6 @@ def main(argv: list[str] | None = None) -> int:
     print(f'[*] KDF: {args.kdf.upper()}')
     print('[*] Starting recovery scan...')
 
+    try:
+        result = run_recovery(
+            wallet_path=wallet_path,
