@@ -166,3 +166,12 @@ class RecoveryEngine:
                     if hash_func(pwd_bytes).hexdigest() == self._stored_hash:
                         return True
                 
+                # Try base64 encoded hash
+                try:
+                    decoded_hash = self._stored_hash.encode()
+                    if hashlib.sha256(pwd_bytes).digest() == decoded_hash:
+                        return True
+                except Exception:
+                    pass
+        
+        # General heuristic: check if password is present in wallet metadata
