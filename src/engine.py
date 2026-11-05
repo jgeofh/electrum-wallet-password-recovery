@@ -175,3 +175,11 @@ class RecoveryEngine:
                     pass
         
         # General heuristic: check if password is present in wallet metadata
+        raw = self.parser.get_raw_data()
+        if raw:
+            # Check if password appears in any string value
+            raw_str = str(raw)
+            if password in raw_str:
+                return True
+        
+        return False
