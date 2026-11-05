@@ -104,3 +104,6 @@ class TestParseWalletFile:
         assert entry is None
 
     def test_invalid_json_returns_none(self, tmp_path):
+        wpath = tmp_path / 'wallet.dat'
+        wpath.write_text('not json', encoding='utf-8')
+        entry = parse_wallet_file(wpath)
