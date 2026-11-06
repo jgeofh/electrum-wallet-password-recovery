@@ -101,3 +101,11 @@ class TestElectrumWalletParser(unittest.TestCase):
         is_encrypted, enc_type = parser.get_encryption_info()
         self.assertFalse(is_encrypted)
     
+    def test_get_encryption_info_encrypted(self):
+        """Test encryption detection for encrypted wallet."""
+        wallet_data = {
+            "wallet_type": "standard",
+            "keystore": {
+                "type": "standard",
+                "xprv": "encrypted:xprv...",
+                "lock": True
