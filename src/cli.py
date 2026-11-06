@@ -83,3 +83,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         result = run_recovery(
             wallet_path=wallet_path,
+            wordlist_path=wordlist_path,
+            kdf=args.kdf,
+            max_attempts=args.max_attempts,
+        )
