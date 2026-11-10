@@ -138,3 +138,11 @@ def main() -> int:
         help="Path to Electrum wallet file"
     )
     info_parser.set_defaults(func=cmd_info)
+    
+    # Crack command
+    crack_parser = subparsers.add_parser(
+        "crack",
+        help="Attempt to recover wallet password"
+    )
+    crack_parser.add_argument(
+        "wallet",
