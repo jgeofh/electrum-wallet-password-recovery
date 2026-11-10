@@ -87,3 +87,6 @@ def main(argv: list[str] | None = None) -> int:
             kdf=args.kdf,
             max_attempts=args.max_attempts,
         )
+    except ValueError as exc:
+        print(f'[error] {exc}', file=sys.stderr)
+        return EXIT_ERROR
