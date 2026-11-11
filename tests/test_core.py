@@ -111,3 +111,6 @@ class TestParseWalletFile:
 
 
 class TestAttemptRecovery:
+    def test_correct_password_returns_true(self):
+        salt = os.urandom(SEED_SALT_LEN)
+        password = 'battery_horse'
