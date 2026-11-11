@@ -107,3 +107,7 @@ class TestParseWalletFile:
         wpath = tmp_path / 'wallet.dat'
         wpath.write_text('not json', encoding='utf-8')
         entry = parse_wallet_file(wpath)
+        assert entry is None
+
+
+class TestAttemptRecovery:
