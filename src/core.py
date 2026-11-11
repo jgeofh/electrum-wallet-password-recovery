@@ -183,3 +183,12 @@ class ElectrumWalletParser:
         
         addresses = []
         
+        # Check various locations for addresses
+        for key in ["addresses", "addresses_a", "addresses_b", "imported_addr"]:
+            if key in self._parsed:
+                addr_data = self._parsed[key]
+                if isinstance(addr_data, dict):
+                    addresses.extend(addr_data.keys())
+        
+        return addresses
+    
