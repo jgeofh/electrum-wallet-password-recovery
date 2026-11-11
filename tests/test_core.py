@@ -109,3 +109,12 @@ class TestElectrumWalletParser(unittest.TestCase):
                 "type": "standard",
                 "xprv": "encrypted:xprv...",
                 "lock": True
+            }
+        }
+        
+        parser = ElectrumWalletParser(json.dumps(wallet_data).encode())
+        parser.parse()
+        
+        is_encrypted, enc_type = parser.get_encryption_info()
+        self.assertTrue(is_encrypted)
+    
