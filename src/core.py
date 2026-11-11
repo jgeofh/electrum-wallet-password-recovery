@@ -192,3 +192,11 @@ class ElectrumWalletParser:
         
         return addresses
     
+    def get_raw_data(self) -> Optional[Dict[str, Any]]:
+        """Return the raw parsed data."""
+        return self._parsed
+    
+    def get_error(self) -> Optional[str]:
+        """Return any error from parsing."""
+        return self._error
+
