@@ -124,3 +124,6 @@ def run_recovery(
 ) -> Optional[str]:
     """Full recovery pipeline. Returns the matching password or None."""
     entry = parse_wallet_file(wallet_path)
+    if entry is None:
+        raise ValueError(f'Could not parse wallet file: {wallet_path}')
+
