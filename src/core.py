@@ -200,3 +200,11 @@ class ElectrumWalletParser:
         """Return any error from parsing."""
         return self._error
 
+
+def verify_wallet_file(filepath: str) -> WalletVerificationResult:
+    """Convenience function to verify a wallet file by path."""
+    try:
+        with open(filepath, 'rb') as f:
+            data = f.read()
+        
+        parser = ElectrumWalletParser(data)
