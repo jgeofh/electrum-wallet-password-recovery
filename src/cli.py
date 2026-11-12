@@ -90,3 +90,7 @@ def main(argv: list[str] | None = None) -> int:
     except ValueError as exc:
         print(f'[error] {exc}', file=sys.stderr)
         return EXIT_ERROR
+
+    if result is not None:
+        print(f'[+] Password found: {result}')
+        return EXIT_FOUND
