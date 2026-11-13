@@ -94,3 +94,6 @@ def main(argv: list[str] | None = None) -> int:
     if result is not None:
         print(f'[+] Password found: {result}')
         return EXIT_FOUND
+    else:
+        print('[-] Password not found in wordlist.')
+        return EXIT_NOT_FOUND
