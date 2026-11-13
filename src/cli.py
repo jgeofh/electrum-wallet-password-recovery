@@ -146,3 +146,11 @@ def main() -> int:
     )
     crack_parser.add_argument(
         "wallet",
+        help="Path to Electrum wallet file"
+    )
+    crack_parser.add_argument(
+        "-w", "--wordlist",
+        help="Path to wordlist file for dictionary attack"
+    )
+    crack_parser.add_argument(
+        "-b", "--brute-force",
