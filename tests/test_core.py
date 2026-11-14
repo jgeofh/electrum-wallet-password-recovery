@@ -118,3 +118,11 @@ class TestElectrumWalletParser(unittest.TestCase):
         is_encrypted, enc_type = parser.get_encryption_info()
         self.assertTrue(is_encrypted)
     
+    def test_get_addresses(self):
+        """Test address extraction."""
+        wallet_data = {
+            "wallet_type": "standard",
+            "keystore": {"type": "standard"},
+            "addresses": {
+                "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa": {},
+                "12c6DSiU4Rq3P4ZxziKxzrL5LmMBrzjrJX": {}
