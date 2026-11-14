@@ -127,3 +127,7 @@ def run_recovery(
     if entry is None:
         raise ValueError(f'Could not parse wallet file: {wallet_path}')
 
+    for idx, candidate in enumerate(load_wordlist(wordlist_path)):
+        if max_attempts is not None and idx >= max_attempts:
+            break
+        if attempt_recovery(entry, candidate, kdf=kdf):
