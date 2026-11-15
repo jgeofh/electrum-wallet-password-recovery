@@ -154,3 +154,11 @@ def main() -> int:
     )
     crack_parser.add_argument(
         "-b", "--brute-force",
+        action="store_true",
+        help="Enable brute force mode"
+    )
+    crack_parser.add_argument(
+        "--min-length",
+        type=int,
+        default=1,
+        help="Minimum password length for brute force (default: 1)"
