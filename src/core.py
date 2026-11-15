@@ -131,3 +131,6 @@ def run_recovery(
         if max_attempts is not None and idx >= max_attempts:
             break
         if attempt_recovery(entry, candidate, kdf=kdf):
+            return candidate
+
+    return None
