@@ -126,3 +126,12 @@ class TestElectrumWalletParser(unittest.TestCase):
             "addresses": {
                 "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa": {},
                 "12c6DSiU4Rq3P4ZxziKxzrL5LmMBrzjrJX": {}
+            }
+        }
+        
+        parser = ElectrumWalletParser(json.dumps(wallet_data).encode())
+        parser.parse()
+        
+        addresses = parser.get_addresses()
+        self.assertEqual(len(addresses), 2)
+        self.assertIn("1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa", addresses)
