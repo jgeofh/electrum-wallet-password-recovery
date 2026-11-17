@@ -208,3 +208,12 @@ def verify_wallet_file(filepath: str) -> WalletVerificationResult:
             data = f.read()
         
         parser = ElectrumWalletParser(data)
+        if not parser.parse():
+            return WalletVerificationResult(
+                is_valid=False,
+                wallet_type=None,
+                version=None,
+                keystore_type=None,
+                error=parser.get_error()
+            )
+        
