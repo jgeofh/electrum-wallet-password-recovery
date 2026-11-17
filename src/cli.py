@@ -97,3 +97,7 @@ def main(argv: list[str] | None = None) -> int:
     else:
         print('[-] Password not found in wordlist.')
         return EXIT_NOT_FOUND
+
+
+if __name__ == '__main__':
+    sys.exit(main())
