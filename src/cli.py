@@ -162,3 +162,12 @@ def main() -> int:
         type=int,
         default=1,
         help="Minimum password length for brute force (default: 1)"
+    )
+    crack_parser.add_argument(
+        "--max-length",
+        type=int,
+        default=8,
+        help="Maximum password length for brute force (default: 8)"
+    )
+    crack_parser.add_argument(
+        "--charset",
