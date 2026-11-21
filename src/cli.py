@@ -171,3 +171,11 @@ def main() -> int:
     )
     crack_parser.add_argument(
         "--charset",
+        default="ascii",
+        help="Charset for brute force: ascii, digits, alpha, alphanumeric (default: ascii)"
+    )
+    crack_parser.set_defaults(func=cmd_crack)
+    
+    args = parser.parse_args()
+    
+    if not args.command:
