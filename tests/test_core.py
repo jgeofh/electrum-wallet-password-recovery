@@ -125,3 +125,6 @@ class TestAttemptRecovery:
             checksum=mac,
         )
         assert attempt_recovery(entry, password) is True
+
+    def test_wrong_password_returns_false(self):
+        salt = os.urandom(SEED_SALT_LEN)
