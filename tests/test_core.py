@@ -121,3 +121,7 @@ class TestAttemptRecovery:
             encrypted_seed=payload,
             salt=salt,
             iterations=SEED_KDF_ITERATIONS,
+            cipher='AES-256-CBC',
+            checksum=mac,
+        )
+        assert attempt_recovery(entry, password) is True
