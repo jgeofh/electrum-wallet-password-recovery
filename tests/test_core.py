@@ -135,3 +135,11 @@ class TestElectrumWalletParser(unittest.TestCase):
         addresses = parser.get_addresses()
         self.assertEqual(len(addresses), 2)
         self.assertIn("1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa", addresses)
+    
+    def test_verify_nonexistent_file(self):
+        """Test verification of nonexistent file."""
+        result = verify_wallet_file("/tmp/nonexistent_wallet")
+        self.assertFalse(result.is_valid)
+        self.assertIn("File not found", result.error)
+    
+    def test_verify_invalid_wallet_type(self):
