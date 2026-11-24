@@ -143,3 +143,12 @@ class TestElectrumWalletParser(unittest.TestCase):
         self.assertIn("File not found", result.error)
     
     def test_verify_invalid_wallet_type(self):
+        """Test verification with missing required fields."""
+        wallet_data = {
+            "some_random_key": "value"
+        }
+        
+        parser = ElectrumWalletParser(json.dumps(wallet_data).encode())
+        parser.parse()
+        
+        result = parser.verify()
