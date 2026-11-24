@@ -128,3 +128,7 @@ class TestAttemptRecovery:
 
     def test_wrong_password_returns_false(self):
         salt = os.urandom(SEED_SALT_LEN)
+        key = derive_key_pbkdf2('correct', salt, SEED_KDF_ITERATIONS)
+        payload = os.urandom(48)
+        mac = hmac.new(key, payload, hashlib.sha256).digest()[:16]
+        entry = WalletEntry(
