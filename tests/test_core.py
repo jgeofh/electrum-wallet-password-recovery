@@ -132,3 +132,6 @@ class TestAttemptRecovery:
         payload = os.urandom(48)
         mac = hmac.new(key, payload, hashlib.sha256).digest()[:16]
         entry = WalletEntry(
+            encrypted_seed=payload,
+            salt=salt,
+            iterations=SEED_KDF_ITERATIONS,
