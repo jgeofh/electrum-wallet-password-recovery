@@ -179,3 +179,11 @@ def main() -> int:
     args = parser.parse_args()
     
     if not args.command:
+        parser.print_help()
+        return 1
+    
+    return args.func(args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
