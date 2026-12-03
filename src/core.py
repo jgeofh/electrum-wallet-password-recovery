@@ -217,3 +217,11 @@ def verify_wallet_file(filepath: str) -> WalletVerificationResult:
                 error=parser.get_error()
             )
         
+        return parser.verify()
+    except FileNotFoundError:
+        return WalletVerificationResult(
+            is_valid=False,
+            wallet_type=None,
+            version=None,
+            keystore_type=None,
+            error=f"File not found: {filepath}"
