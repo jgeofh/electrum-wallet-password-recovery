@@ -139,3 +139,6 @@ class TestAttemptRecovery:
             checksum=mac,
         )
         assert attempt_recovery(entry, 'wrong_password') is False
+
+
+class TestRunRecovery:
