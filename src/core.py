@@ -234,3 +234,11 @@ def verify_wallet_file(filepath: str) -> WalletVerificationResult:
             keystore_type=None,
             error=f"Permission denied: {filepath}"
         )
+    except Exception as e:
+        return WalletVerificationResult(
+            is_valid=False,
+            wallet_type=None,
+            version=None,
+            keystore_type=None,
+            error=f"Error reading wallet: {e}"
+        )
