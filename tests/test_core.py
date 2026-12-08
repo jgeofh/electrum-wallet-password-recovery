@@ -142,3 +142,7 @@ class TestAttemptRecovery:
 
 
 class TestRunRecovery:
+    def test_finds_correct_password(self, tmp_path):
+        target = 'my_electrum_pass'
+        data = make_encrypted_wallet(target)
+        wpath = tmp_path / 'wallet.dat'
