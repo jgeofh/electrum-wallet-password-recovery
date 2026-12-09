@@ -146,3 +146,6 @@ class TestRunRecovery:
         target = 'my_electrum_pass'
         data = make_encrypted_wallet(target)
         wpath = tmp_path / 'wallet.dat'
+        write_wallet_json(data, wpath)
+        wlist = tmp_path / 'words.txt'
+        write_wordlist(['wrong1', 'wrong2', target, 'wrong3'], wlist)
