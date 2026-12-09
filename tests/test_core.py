@@ -152,3 +152,11 @@ class TestElectrumWalletParser(unittest.TestCase):
         parser.parse()
         
         result = parser.verify()
+        self.assertFalse(result.is_valid)
+        self.assertIsNotNone(result.error)
+
+
+class TestWalletTypeIdentification(unittest.TestCase):
+    """Tests for wallet type identification."""
+    
+    def test_standard_wallet(self):
