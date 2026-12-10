@@ -169,3 +169,11 @@ class TestWalletTypeIdentification(unittest.TestCase):
         """Test segwit wallet type identification."""
         parser = ElectrumWalletParser(b"{}")
         wallet_type = parser._identify_wallet_type("p2sh-segwit")
+        self.assertEqual(wallet_type, WalletType.老)
+    
+    def test_multisig_wallet(self):
+        """Test multisig wallet type identification."""
+        parser = ElectrumWalletParser(b"{}")
+        wallet_type = parser._identify_wallet_type("multisig 2 of 2")
+        self.assertEqual(wallet_type, WalletType.MULTISIG)
+    
