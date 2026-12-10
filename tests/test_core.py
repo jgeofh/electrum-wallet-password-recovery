@@ -149,3 +149,7 @@ class TestRunRecovery:
         write_wallet_json(data, wpath)
         wlist = tmp_path / 'words.txt'
         write_wordlist(['wrong1', 'wrong2', target, 'wrong3'], wlist)
+        result = run_recovery(wpath, wlist)
+        assert result == target
+
+    def test_returns_none_when_not_found(self, tmp_path):
