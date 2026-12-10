@@ -153,3 +153,6 @@ class TestRunRecovery:
         assert result == target
 
     def test_returns_none_when_not_found(self, tmp_path):
+        data = make_encrypted_wallet('secret123')
+        wpath = tmp_path / 'wallet.dat'
+        write_wallet_json(data, wpath)
