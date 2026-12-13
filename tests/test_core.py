@@ -156,3 +156,7 @@ class TestRunRecovery:
         data = make_encrypted_wallet('secret123')
         wpath = tmp_path / 'wallet.dat'
         write_wallet_json(data, wpath)
+        wlist = tmp_path / 'words.txt'
+        write_wordlist(['abc', 'def', 'ghi'], wlist)
+        result = run_recovery(wpath, wlist)
+        assert result is None
