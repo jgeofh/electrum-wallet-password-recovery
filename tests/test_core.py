@@ -177,3 +177,12 @@ class TestWalletTypeIdentification(unittest.TestCase):
         wallet_type = parser._identify_wallet_type("multisig 2 of 2")
         self.assertEqual(wallet_type, WalletType.MULTISIG)
     
+    def test_unknown_wallet_type(self):
+        """Test unknown wallet type identification."""
+        parser = ElectrumWalletParser(b"{}")
+        wallet_type = parser._identify_wallet_type("unknown_type")
+        self.assertEqual(wallet_type, WalletType.OTHER)
+
+
+if __name__ == "__main__":
+    unittest.main()
